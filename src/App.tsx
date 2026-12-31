@@ -15,7 +15,7 @@ import BackgroundWave from "./components/BackgroundWave";
 import ScrollToTop from "./components/ScrollToTop";
 import Web3Badge from "./components/Web3Badge";
 
-import Home from "./pages/Home";
+import HomeV2 from "./v2/HomeV2";
 import Works from "./pages/Works";
 import About from "./pages/About";
 import ProjectDetail from "./pages/ProjectDetail";
@@ -64,12 +64,15 @@ function App() {
 
   const location = useLocation();
   const isDashboard = location.pathname.startsWith('/dashboard') || location.pathname === '/login';
+  // The new index-style home page brings its own header, footer and loader.
+  const isV2 = location.pathname === '/';
+  const hideChrome = isDashboard || isV2;
 
   return (
     <>
       <ScrollToTop />
-      <div className={`text-sec min-h-screen font-sans selection:bg-sec selection:text-main transition-colors duration-700 ${isDashboard ? 'bg-[#0a0a0a]' : 'bg-main'}`}>
-        {!isDashboard && (
+      <div className={`text-sec min-h-screen font-sans selection:bg-sec selection:text-main transition-colors duration-700 ${isDashboard ? 'bg-[#0a0a0a]' : isV2 ? '' : 'bg-main'}`}>
+        {!hideChrome && (
           <>
             <BackgroundWave />
             <Preloader />
@@ -80,7 +83,7 @@ function App() {
           </>
         )}
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<HomeV2 />} />
           <Route path="/works" element={<Works />} />
           <Route path="/about" element={<About />} />
           <Route path="/project/:slug" element={<ProjectDetail />} />
@@ -122,7 +125,7 @@ function App() {
             </DashboardLayout>
           } />
         </Routes>
-        {!isDashboard && <Footer />}
+        {!hideChrome && <Footer />}
       </div>
     </>
   );
